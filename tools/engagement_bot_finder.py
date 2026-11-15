@@ -98,7 +98,7 @@ def _mid_thought_corrections(turns: Sequence[Turn]) -> tuple[int, str]:
     pattern = re.compile(
         r"\b(wait|actually|no i mean|scratch that|i meant|oops|hold on)\b"
         r"|--\s|\.\.\.\s|\?\s+",
-        re.IGNOREIGNORE,
+        re.IGNORECASE,
     )
     hits = sum(1 for turn in turns if pattern.search(turn.text))
     if hits == 0 and len(turns) >= 5:
