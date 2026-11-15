@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Rule Pack Manifest Schema",
+  "description": "Sealed manifest for a per-device jurisdiction rule pack. Appended to SCAR after signature and digest verification.",
+  "type": "object",
+  "required": ["pack_id", "jurisdiction", "version", "rules", "sha3_512", "signed_by", "parent_pack_hash"],
+  "properties": {
+    "pack_id": {
+      "type": "string",
+      "pattern": "^[a-z]{2}-v[0-9]+\\.[0-9]+$"
+    },
+    "jurisdiction": {
+      "type": "string",
+      "description": "ISO 3166-1 alpha-2 or explicit jurisdiction identifier."
+    },
+    "version": {
+      "type": "string"
+    },
+    "rules": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["rule_id", "description", "severity"],
+        "properties": {
+          "rule_id": { "type": "string" },
+          "description": { "type": "string" },
+          "severity": {
+            "type": "string",
+            "enum": ["BLOCK", "WARN", "INFO"]
+          },
+          "applies_to": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    },
+    "sha3_512": {
+      "type": "string",
+      "description": "Digest of the canonical serialization of the rules blob. Serialization format must be defined before hashing."
+    },
+    "signed_by": {
+      "type": "string",
+      "description": "Owner or CA identifier. Verified against an independently trusted key — a matching digest alone does not authenticate."
+    },
+    "parent_pack_hash": {
+      "type": "string",
+      "description": "Hash of the previous pack version. Append-only chain."
+    },
+    "approved_at_utc": {
+      "type": ["string", "null"],
+      "format": "date-time",
+      "description": "RFC 3339 UTC. Null means unapproved. No timestamp may be auto-generated to appear approved."
+    },
+    "activation_state": {
+      "type": "string",
+      "enum": ["PENDING", "ACTIVE", "REVOKED", "ROLLED_BACK"]
+    },
+    "revocation_info": {
+      "type": ["object", "null"]
+    }
+  },
+  "additionalProperties": false
+}

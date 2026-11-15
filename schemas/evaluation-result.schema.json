@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Evaluation Result Schema",
+  "description": "Per-rule evaluation output from the Rule Evaluation Engine. One row per rule per evaluation.",
+  "type": "object",
+  "required": ["rule_id", "rule_version", "evaluation_result", "timestamp"],
+  "properties": {
+    "rule_id": { "type": "string" },
+    "rule_version": { "type": "string" },
+    "evaluation_result": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "N/A"]
+    },
+    "evidence_ref": {
+      "type": "string",
+      "description": "Reference to the evidence supporting this result."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "device_id": {
+      "type": "string"
+    },
+    "jurisdiction": {
+      "type": "string"
+    },
+    "pack_id": {
+      "type": "string"
+    }
+  },
+  "additionalProperties": false
+}

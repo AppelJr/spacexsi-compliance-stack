@@ -1,0 +1,78 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SCAR Event Schema",
+  "description": "Canonical event format for the Sovereign Compliance Audit Record ledger. Every compliance-relevant action emits one of these.",
+  "type": "object",
+  "required": ["event_type", "actor", "event_class", "timestamp"],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "description": "Machine-readable event kind. Examples: MODEL_SELECTED, MODEL_ Selection_BLOCKED, PACK_VALID, PACK_INVALID, PACK_MISSING, COMPLIANT, NON_COMPLIANT, PACK_GAP, ALLOW, DENY, REQUIRE_CONFIRMATION, QUARANTINE, UPLOAD, TULIP_DECISION, MODE_CHANGE."
+    },
+    "actor": {
+      "type": "string",
+      "description": "The model lane or component that produced the event. DevAssist420SGHv119 appears only as relay_actor or route_trace — never as the watched subject."
+    },
+    "relay_actor": {
+      "type": "string",
+      "description": "DevAssist420SGHv119 when it carried the request. Structural invariant: relay is not subject."
+    },
+    "event_class": {
+      "type": "string",
+      "enum": ["ROUTING", "MODEL_REGISTRY", "POLICY", "AUDIT", "QUARANTINE", "AUTHORIZATION", "IDENTITY", "TELEMETRY", "SECURITY", "COMPLIANCE", "GOVERNANCE", "FALLBACK"],
+      "description": "SCAR EventClass StrEnum value."
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 UTC. Must not be fabricated to make an unapproved state appear approved."
+    },
+    "request_id": {
+      "type": "string",
+      "description": "Correlation ID for the originating request."
+    },
+    "payload": {
+      "type": "object",
+      "description": "Event-specific data. Must not contain credentials, API keys, private keys, or private state.",
+      "additionalProperties": true
+    },
+    "capability_id": {
+      "type": "string",
+      "description": "Required for provider events."
+    },
+    "classification_level": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 4,
+      "description": "Bounded 0-4."
+    },
+    "memory_hash": {
+      "type": "string"
+    },
+    "route_trace": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "Ordered list of components the request passed through."
+    },
+    "layer1_event_hash": {
+      "type": "string",
+      "description": "Hash linking independent review events across layers."
+    },
+    "evidence_ref": {
+      "type": "string",
+      "description": "Reference to supporting evidence for this event."
+    },
+    "rule_id": {
+      "type": "string",
+      "description": "For evaluation events: the specific rule that fired."
+    },
+    "rule_version": {
+      "type": "string"
+    },
+    "evaluation_result": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "N/A"]
+    }
+  },
+  "additionalProperties": false
+}

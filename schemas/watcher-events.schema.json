@@ -1,0 +1,50 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "AI Model Watcher Event Schema",
+  "description": "Events emitted by the AI Model Selection Watcher. Observes assistant-side model activity only. Does not monitor the user.",
+  "type": "object",
+  "required": ["event_type", "selected_model", "resolution_path", "reason", "timestamp"],
+  "properties": {
+    "event_type": {
+      "type": "string",
+      "enum": ["MODEL_SELECTED", "MODEL_Selection_BLOCKED"]
+    },
+    "request_id": { "type": "string" },
+    "selected_model": {
+      "type": "string",
+      "description": "Exact model identity. No fabricated versions."
+    },
+    "requested": {
+      "type": "string",
+      "description": "The model the request asked for, if any."
+    },
+    "resolution_path": {
+      "type": "string",
+      "enum": ["live_cache", "company_offline_fallback", "judge_model_verified", "best_available_from_cache"]
+    },
+    "reason": { "type": "string" },
+    "use_judge": { "type": "boolean" },
+    "fallback_policy_id": {
+      "type": "string",
+      "description": "Required when resolution_path is company_offline_fallback."
+    },
+    "fallback_approval": {
+      "type": "object",
+      "description": "Approval metadata. Missing or unverified = DENY.",
+      "properties": {
+        "approval_id": { "type": ["string", "null"] },
+        "approved_by": { "type": ["string", "null"] },
+        "approved_at_utc": { "type": ["string", "null"], "format": "date-time" },
+        "approval_status": {
+          "type": "string",
+          "enum": ["PENDING", "APPROVED", "REVOKED"]
+        }
+      }
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "additionalProperties": false
+}
