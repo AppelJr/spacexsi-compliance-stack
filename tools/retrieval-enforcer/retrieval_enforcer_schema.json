@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://sovereignty.local/schemas/retrieval-enforcer.json",
+  "title": "Retrieval-Enforcer Enforcement Record",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "timestamp_utc",
+    "question",
+    "tier",
+    "decision",
+    "reason",
+    "models_consulted"
+  ],
+  "properties": {
+    "timestamp_utc": {
+      "type": "string",
+      "format": "date-time",
+      "description": "RFC 3339 timestamp; must come from the system clock, never fabricated"
+    },
+    "question": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The exact question as asked"
+    },
+    "tier": {
+      "type": "string",
+      "enum": ["trivial", "load_bearing"],
+      "description": "Classification before any answer is generated"
+    },
+    "decision": {
+      "type": "string",
+      "enum": ["ALLOW", "BLOCK"],
+      "description": "Binary outcome; no near-miss state"
+    },
+    "reason": {
+      "type": "string",
+      "minLength": 1
+    },
+    "source_path": {
+      "type": ["string", "null"],
+      "description": "Relative path of the bound source file; null for trivial"
+    },
+    "source_digest": {
+      "type": ["string", "null"],
+      "pattern": "^[0-9a-f]{128}$",
+      "description": "SHA3-512 hex digest of the bound source; null for trivial or blocked-unbound"
+    },
+    "models_consulted": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Model identifiers that participated in the answer"
+    }
+  }
+}
