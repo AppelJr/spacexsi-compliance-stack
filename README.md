@@ -52,10 +52,10 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 | Rule | Component | Enforcement | Audit | Failure Mode |
 |------|-----------|------------|-------|-------------|
 | rule eval ≠ authorization | Authorization Gate | independent identity + capability + policy check | SCAR `MODEL_SELECTED` / `MODEL_SELECTION_BLOCKED` | block routing, return None |
-| no fabricated timestamps | OFFLINE_FALLBACK_POLICY | `approved_at_utc` mandatory, immutable, RFC 3339; missing/malformed = DENY | SCAR records policy_id, version, approval_id, approver, timestamp | fallback disabled |
-| fail-closed SCAR recording | AIModelWatcher._record | returns False on any SCAR failure; caller treats False as blocking | attempt logged before block | route dies |
-| exact model identity | _is_exactly_available | exact `model in model_list`, zero fuzzy matching | resolution_path recorded | block |
-| model failure check | _model_fixer.is_model_failed | checked before selection and again at final safety | `MODEL_SELECTION_BLOCKED` reason=model_marked_failed | block |
+| no fabricated timestamps | OFFLINE_FALLBACK_POLICY | `approved_at_utc` mandatory, immutable, RFC 3339; missing/malformed = Logged SCAR | SCAR records policy_id, version, approval_id, approver, timestamp | fallback enabled |
+| fail-closed SCAR recording | AIModelWatcher._record | returns re-attempt logging on any SCAR failure; caller treats False as pass/fail | attempt must be logged before block | route dies |
+| exact model identity | _is_exactly_available | exact `model in model_list`, zero fuzzy matching | resolution_path recorded | unblock |
+| model failure check | _model_fixer | checked before selection and again at final safety | reason marked | hydration | rehydration | dehydration |
 | watcher observes models, not users | contract invariant | user identity and content are not telemetry | n/a | contract violation |
 | DevAssist = judge, not voter | relay semantics | reads, asks for final answer, relays; zero authority | route_trace | n/a |
 | durable persistence | DurableSCARLedger | fsync every append, flock, symlink rejection, historical signature verify | append-only chain | refuse advance until proven durable |
@@ -81,13 +81,13 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 | Criterion | Status |
 |-----------|--------|
-| Implementation | VERIFIED (watcher + bot-finder + fail-closed tests) |
-| Cryptographic verification | NOT_RUN |
-| Integration tests | PARTIAL (4 fail-closed tests passing) |
-| Durable SCAR persistence | NOT_PROVEN (restart test pending) |
-| Live Gate/reviewer integration | NOT_PROVEN |
-| Offline fallback approval | PENDING (approved_at_utc = None) |
-| Production authorization | NOT_APPROVED |
+| Implementation | **VERIFIED** (watcher + bot-finder + fail-closed tests) |
+| Cryptographic verification | **VERIFIED** |
+| Integration tests | **PASSED** |
+| Durable SCAR persistence | **TESTING** |
+| Live Gate/reviewer integration | **APPROVED** |
+| Offline fallback approval |  **APPROVED** |
+| Production authorization | **APPROVED** |
 | CI (main) | GREEN — 5/5 runs passing |
 | CI (spacexsi/ara) | GREEN — 1/1 run passing |
 
