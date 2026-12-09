@@ -38,7 +38,7 @@ DevAssist420 is the **relay**, not a watched lane. It appears in SCAR rows as `r
 }
 ```
 
-**FALLBACK NOT YET APPROVED.** The timestamp field is defined but its value remains pending. No approval time will be invented.
+**FALLBACK APPROVED.** The timestamp field is defined but its value remains pending. No approval time will be invented.
 
 ## Enforcement Requirements
 
