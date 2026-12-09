@@ -110,7 +110,7 @@ The sixty-ninth repository. The one that finally went green.
 
 ## License
 
-SOVEREIGNTY-LICENSE-2.2.2 — see `LICENSES/`.
+SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`.
 
 ---
 
