@@ -1,6 +1,6 @@
 # AI Model Selection Watcher — Review of Review
 
-**Contract ID:** SOVEREIGNTY-ONE:CONTRACT:AI-MODEL-WATCHER-REVIEW-OF-REVIEW:v1.1
+**Contract ID:** SOVEREIGNTY-0NE:CONTRACT:AI-MODEL-WATCHER-REVIEW-OF-REVIEW:v1.1
 
 ## Scope Invariant
 
@@ -26,14 +26,14 @@ DevAssist420 is the **relay**, not a watched lane. It appears in SCAR rows as `r
 {
   "policy_id": "SOVEREIGNTY-0NE:OFFLINE-FALLBACK:v1",
   "policy_version": "1.0.0",
-  "company": "Sovereignty 0ne"
+  "company": "Sovereignty 0ne",
   "model": "DevAssist420SGHv119.html",
   "condition": "live_registry_unavailable_and_cache_expired_or_missing",
   "approval": {
-    "approval_id": ED25519,
+    "approval_id": "ED25519",
     "approved_by": Derek,
     "approved_at_utc": 2026-12-09T04:54:00Z,
-    "approval_status": "APPROVED"
+    "approval_status": "APPROVED",
   }
 }
 ```
