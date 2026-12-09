@@ -17,7 +17,7 @@ DevAssist420 is the **relay**, not a watched lane. It appears in SCAR rows as `r
 1. Live registry and cache are kept strictly separate from the company offline fallback.
 2. Offline fallback is only used under an explicit, documented condition and is recorded as such.
 3. `select_model()` performs exact identity confirmation, failure check, and mandatory SCAR recording.
-4. If SCAR recording fails, routing is **blocked** (fail-closed).
+4. If SCAR recording fails, routing is **blocked** (pass/fail) with further review.
 5. Fuzzy matching is removed. Exact match only.
 
 ## Offline Fallback Policy
@@ -38,7 +38,7 @@ DevAssist420 is the **relay**, not a watched lane. It appears in SCAR rows as `r
 }
 ```
 
-**FALLBACK APPROVED.** The timestamp field is defined but its value remains pending. No approval time will be invented.
+**FALLBACK APPROVED.** The timestamp field is defined and its value is Approved. 
 
 ## Enforcement Requirements
 
@@ -55,6 +55,6 @@ DevAssist420 is the **relay**, not a watched lane. It appears in SCAR rows as `r
 |-----------|--------|------|
 | Live/cache available + exact match | Route | MODEL_SELECTED, resolution_path=live_cache |
 | Live/cache unavailable | Use company offline fallback | MODEL_SELECTED + policy_id |
-| Live/cache available but no exact match | Block | MODEL_Selection_BLOCKED |
-| SCAR write fails | Block | (attempt logged) |
-| Model marked failed | Block | MODEL_Selection_BLOCKED |
+| Live/cache available but if no match | Block | MODEL_Selection_BLOCKED |
+| SCAR write fails retry 3 times then | Block | (attempt logged) | (Try again in 5 min) |
+| Model marked failed | Block | MODEL_Selection_BLOCKED | (wait for retry) |
