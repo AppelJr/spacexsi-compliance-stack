@@ -20,10 +20,10 @@ jobs:
         python-version: ["3.14"]
 
     steps:
-      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5
 
       - name: Set up Python ${{ matrix.python-version }}
-        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v3
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065
         with:
           python-version: ${{ matrix.python-version }}
 
@@ -38,8 +38,6 @@ jobs:
           # Fail on syntax errors and undefined names.
           flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
-          # Report other lint issues as warnings.
-          flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
 
       - name: Test with pytest
-        run: pytest
+        run: python -m pytest -q
