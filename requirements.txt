@@ -1,4 +1,4 @@
 cryptography==51.0.1
 joserfc==1.8.0
 liboqs-python==0.12.0lake3==1.0.4
-pytest==8.3.4
+setuptools==75.8.0
