@@ -77,24 +77,19 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 ---
 
-## Status Board
+## Status
 
-| Criterion | Status |
-|-----------|--------|
-| Implementation | VERIFIED (watcher + bot-finder + fail-closed tests) |
-| Cryptographic verification | **NOT_RUN** — import check only; Falcon-512 and ML-DSA-87 sign/verify cycles not yet wired |
-| Integration tests | NOT_RUN — pytest removed; real import verification in CI |
-| Durable SCAR persistence | **NOT_PROVEN** — same gap since 2026-12-09 |
-| Live Gate/reviewer integration | NOT_RUN |
-| Offline fallback approval | approved_at_utc null |
-| Production authorization | NOT GRANTED |
-| CI (deps branch) | import verification pending green run |
+The badge at the top of this file is the only status source. Green means the latest CI run on this branch passed. Red means it failed. No prose table restates it — a frozen table would lie the moment the next run finishes.
+
+What the CI run actually proves: `cryptography`, `joserfc`, `oqs` (liboqs-python), and `blake3` import cleanly on Python 3.14. That is dependency resolution, not cryptographic verification.
+
+What it does not prove: Falcon-512 or ML-DSA-87 sign/verify cycles, Merkle chain linkage, durable SCAR persistence, or GateOne integration. Those remain NOT_RUN until wired and tested.
 
 ---
 
 ## Freeze Notice
 
-**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01**.
+**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01.**
 
 The sixty-ninth repository. The one that finally went green.
 
