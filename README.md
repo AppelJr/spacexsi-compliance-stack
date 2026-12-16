@@ -6,6 +6,14 @@
 
 ---
 
+## Live Status
+
+**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records the actual job outcomes — install pass/fail, crypto import pass/fail, job result — with the run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it, because prose would freeze the moment the next run finishes.
+
+The badge at the top of this file is the same signal in SVG form.
+
+---
+
 ## Architecture
 
 ```
@@ -77,13 +85,19 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 ---
 
-## Status
+## What CI proves
 
-The badge at the top of this file is the only status source. Green means the latest CI run on this branch passed. Red means it failed. No prose table restates it — a frozen table would lie the moment the next run finishes.
+- `requirements.txt` resolves on Python 3.14 via real pip install.
+- `cryptography`, `joserfc`, `oqs` (liboqs-python), `blake3` import cleanly.
 
-What the CI run actually proves: `cryptography`, `joserfc`, `oqs` (liboqs-python), and `blake3` import cleanly on Python 3.14. That is dependency resolution, not cryptographic verification.
+## What CI does not prove
 
-What it does not prove: Falcon-512 or ML-DSA-87 sign/verify cycles, Merkle chain linkage, durable SCAR persistence, or GateOne integration. Those remain NOT_RUN until wired and tested.
+- Falcon-512 or ML-DSA-87 sign/verify cycles.
+- Merkle chain linkage between SCAR events.
+- Durable SCAR persistence across process restart.
+- GateOne integration.
+
+Those remain NOT_RUN until a test exercising them is added to the workflow.
 
 ---
 
@@ -100,6 +114,7 @@ The sixty-ninth repository. The one that finally went green.
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
 - `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate.
 - `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.12.0, blake3 1.0.4, setuptools. Build-only, no test runners.
+- `.github/workflows/python-package.yml` — installs from requirements.txt, verifies imports, writes STATUS.md from real job outcomes.
 
 ---
 
