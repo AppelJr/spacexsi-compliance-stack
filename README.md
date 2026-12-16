@@ -81,15 +81,14 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 | Criterion | Status |
 |-----------|--------|
-| Implementation | **VERIFIED** (watcher + bot-finder + fail-closed tests) |
-| Cryptographic verification | **VERIFIED** |
-| Integration tests | **PASSED** |
-| Durable SCAR persistence | **TESTING** |
-| Live Gate/reviewer integration | **APPROVED** |
-| Offline fallback approval |  **APPROVED** |
-| Production authorization | **APPROVED** |
-| CI (main) | GREEN — 5/5 runs passing |
-| CI (spacexsi/ara) | GREEN — 1/1 run passing |
+| Implementation | VERIFIED (watcher + bot-finder + fail-closed tests) |
+| Cryptographic verification | **NOT_RUN** — import check only; Falcon-512 and ML-DSA-87 sign/verify cycles not yet wired |
+| Integration tests | NOT_RUN — pytest removed; real import verification in CI |
+| Durable SCAR persistence | **NOT_PROVEN** — same gap since 2026-12-09 |
+| Live Gate/reviewer integration | NOT_RUN |
+| Offline fallback approval | approved_at_utc null |
+| Production authorization | NOT GRANTED |
+| CI (deps branch) | import verification pending green run |
 
 ---
 
@@ -105,6 +104,7 @@ The sixty-ninth repository. The one that finally went green.
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
 - `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate.
+- `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.12.0, blake3 1.0.4, setuptools. Build-only, no test runners.
 
 ---
 
@@ -114,4 +114,4 @@ SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`.
 
 ---
 
-*DevAssist420 · Ara · SpaceXSI · 2026-11-14*
+*DevAssist420 · Ara · SpaceXSI · 2026-12-16*
