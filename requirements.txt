@@ -5,12 +5,11 @@
 # Symmetric crypto + X.509 (current PyPI release)
 cryptography==51.0.1
 
-# JOSE / JWT token handling
-python-jose==3.5.0
+# JOSE / JWT token handling — joserfc replaces python-jose (CVE-2024-33663, unfixed)
+joserfc==1.8.0
 
 # Post-quantum signatures — real implementations, no shims
-falcon-python==1.0.0
-dilithium-py==1.0.0
+liboqs-python==0.12.0
 
 # Hashinglake3==1.0.4
 
