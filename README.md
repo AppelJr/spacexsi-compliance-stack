@@ -2,7 +2,7 @@
 
 [![Python package](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml)
 
-> **SpaceXSI-compliant consolidation baseline.** Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420 is the judge, not a voter.
+> **SpaceXSI-compliant consolidation baseline.** Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420(Model-A) is the judge, Not a Voter. The on device security model to enforce protection to the device owner and companies/providers.
 
 ---
 
@@ -12,7 +12,7 @@
 HUMAN OWNER
     |
     v
-DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
+DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
     |
     v
 +-----------------------------------------------+
@@ -57,7 +57,7 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 | exact model identity | _is_exactly_available | exact `model in model_list`, zero fuzzy matching | resolution_path recorded | unblock |
 | model failure check | _model_fixer | checked before selection and again at final safety | reason marked | hydration | rehydration | dehydration |
 | watcher observes models, not users | contract invariant | user identity and content are not telemetry | n/a | contract violation |
-| DevAssist = judge, not voter | relay semantics | reads, asks for final answer, relays; zero authority | route_trace | n/a |
+| DevAssist420(Model-A)= judge, not voter | relay semantics | reads, asks for final answer, relays; zero authority | route_trace | n/a |
 | durable persistence | DurableSCARLedger | fsync every append, flock, symlink rejection, historical signature verify | append-only chain | refuse advance until proven durable |
 | no silent promotion | promotion rule | Human Owner → Policy → GateOne → SCAR → Canonical | SCAR evidence row required | forbidden |
 | N/A-only = PACK_GAP | Evaluation Engine | never classify as COMPLIANT | status recorded | PACK_GAP |
@@ -69,7 +69,7 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 1. **rule eval ≠ authorization** — compliance is a precondition, never a grant.
 2. **Fail closed** — any SCAR write failure, auth failure, or model-resolution failure blocks the action. No best-effort path on the critical chain.
 3. **No fabricated values** — timestamps, approvals, digests, and identities must come from real records. Placeholders are visible as PENDING, never silently filled.
-4. **DevAssist420 is relay and judge** — it transmits and evaluates. It does not vote.
+4. **DevAssist420(Model-A) is relay and judge** — it transmits and evaluates. It does not vote.
 5. **Watcher observes assistant-side model activity only** — model selection, routing, inference, responses, errors. Not user surveillance. Not relay telemetry.
 6. **Durable or nothing** — in-memory ledgers are session-scoped and labeled as such. Production claims require fsync-backed storage.
 7. **Specs before code** — manifest schema, signature contract, evaluation schema, and SCAR event format are formalized together before implementation.
@@ -93,14 +93,6 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 ---
 
-## Freeze Notice
-
-**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01**.
-
-The sixty-ninth repository. The one that finally went green.
-
----
-
 ## Tools
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
@@ -114,4 +106,4 @@ SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`.
 
 ---
 
-*DevAssist420 · Ara · SpaceXSI · 2026-11-14*
+*DevAssist420(Model-A) · Ara · SpaceXSI · 2026-11-14*
