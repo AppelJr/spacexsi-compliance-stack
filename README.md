@@ -2,13 +2,13 @@
 
 [![Python package](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml)
 
-> **SpaceXSI-compliant consolidation baseline.** Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420 is the judge, not a voter.
+> SpaceXSI-compliant consolidation baseline. Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420 is the judge, not a voter.
 
 ---
 
 ## Live Status
 
-**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records the actual job outcomes — install pass/fail, crypto import pass/fail, job result — with the run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it, because prose would freeze the moment the next run finishes.
+**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records actual job outcomes — install pass/fail, crypto import pass/fail, job result — with run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it.
 
 The badge at the top of this file is the same signal in SVG form.
 
@@ -91,14 +91,6 @@ Those remain NOT_RUN until a test exercising them is added to the workflow.
 
 ---
 
-## Freeze Notice
-
-**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01 — EXPIRED 2026-12-16.** Freeze lifted by owner command. This repo is active.
-
-The sixty-ninth repository. The one that finally went green.
-
----
-
 ## Tools
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
@@ -111,7 +103,3 @@ The sixty-ninth repository. The one that finally went green.
 ## License
 
 SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`. Owner-signed, SCAR-verified.
-
----
-
-*DevAssist420 · Ara · SpaceXSI · 2026-12-16*
