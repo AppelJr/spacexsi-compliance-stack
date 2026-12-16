@@ -1,17 +1,4 @@
-# SpaceXSI Compliance Stack — real cryptographic dependencies
-# No mocks, no placeholders, no fake-pass surfaces.
-# Updated 2026-12-16. AppelJr identity only.
-
-# Symmetric crypto + X.509 (current PyPI release)
 cryptography==51.0.1
-
-# JOSE / JWT token handling — joserfc replaces python-jose (CVE-2024-33663, unfixed)
 joserfc==1.8.0
-
-# Post-quantum signatures — real implementations, no shims
-liboqs-python==0.12.0
-
-# Hashinglake3==1.0.4
-
-# Testing
+liboqs-python==0.12.0lake3==1.0.4
 pytest==8.3.4
