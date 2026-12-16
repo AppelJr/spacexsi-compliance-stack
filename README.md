@@ -27,24 +27,14 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 |                 SCAR CORE CHAIN                |
 |   integrity . provenance . ledger tip . fsync  |
 +-----------------------------------------------+
-    |
-    v
-+-----------------------------------------------+
 |              RULE-PACK MODULE                  |
 |   signature . digest . jurisdiction . version  |
-+-----------------------------------------------+
-    |
-    v
 +-----------------------------------------------+
 |           RULE EVALUATION ENGINE               |
 |        PASS / FAIL / N/A  ->  PASS/FAIL/N/A    |
 +-----------------------------------------------+
-    |
-    v
-+-----------------------------------------------+
 |        INDEPENDENT AUTHORIZATION GATE          |
 |   identity . capabilities . policy . approvals |
-+-----------------------------------------------+
     |
     +---- ALLOW -----> AUTHORIZED
     +---- DENY ------> BLOCKED
@@ -103,7 +93,7 @@ Those remain NOT_RUN until a test exercising them is added to the workflow.
 
 ## Freeze Notice
 
-**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01.**
+**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01 — EXPIRED 2026-12-16.** Freeze lifted by owner command. This repo is active.
 
 The sixty-ninth repository. The one that finally went green.
 
@@ -113,14 +103,14 @@ The sixty-ninth repository. The one that finally went green.
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
 - `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate.
-- `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.12.0, blake3 1.0.4, setuptools. Build-only, no test runners.
+- `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.16.0.2, blake3 1.0.4, setuptools. Build-only, no test runners.
 - `.github/workflows/python-package.yml` — installs from requirements.txt, verifies imports, writes STATUS.md from real job outcomes.
 
 ---
 
 ## License
 
-SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`.
+SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`. Owner-signed, SCAR-verified.
 
 ---
 
