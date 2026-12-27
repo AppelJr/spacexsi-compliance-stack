@@ -55,7 +55,7 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 | exact model identity | _is_exactly_available | exact `model in model_list`, zero fuzzy matching | resolution_path recorded | unblock |
 | model failure check | _model_fixer | checked before selection and again at final safety | reason marked | hydration | rehydration | dehydration |
 | watcher observes models, not users | contract invariant | user identity and content are not telemetry | n/a | contract violation |
-| DevAssist = judge, not voter | relay semantics | reads, asks for final answer, relays; zero authority | route_trace | n/a |
+| DevAssist420 = judge, not voter | relay semantics | reads, asks for final answer, relays; zero authority | route_trace | n/a |
 | durable persistence | DurableSCARLedger | fsync every append, flock, symlink rejection, historical signature verify | append-only chain | refuse advance until proven durable |
 | no silent promotion | promotion rule | Human Owner → Policy → GateOne → SCAR → Canonical | SCAR evidence row required | forbidden |
 | N/A-only = PACK_GAP | Evaluation Engine | never classify as COMPLIANT | status recorded | PACK_GAP |
