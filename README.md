@@ -20,7 +20,7 @@ The badge at the top of this file is the same signal in SVG form.
 HUMAN OWNER
     |
     v
-DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
+DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
     |
     v
 +-----------------------------------------------+
@@ -67,7 +67,7 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 1. **rule eval ≠ authorization** — compliance is a precondition, never a grant.
 2. **Fail closed** — any SCAR write failure, auth failure, or model-resolution failure blocks the action. No best-effort path on the critical chain.
 3. **No fabricated values** — timestamps, approvals, digests, and identities must come from real records. Placeholders are visible as PENDING, never silently filled.
-4. **DevAssist420 is relay and judge** — it transmits and evaluates. It does not vote.
+4. **DevAssist420(Model-A) is relay and judge** — it transmits and evaluates. It does not vote.
 5. **Watcher observes assistant-side model activity only** — model selection, routing, inference, responses, errors. Not user surveillance. Not relay telemetry.
 6. **Durable or nothing** — in-memory ledgers are session-scoped and labeled as such. Production claims require fsync-backed storage.
 7. **Specs before code** — manifest schema, signature contract, evaluation schema, and SCAR event format are formalized together before implementation.
