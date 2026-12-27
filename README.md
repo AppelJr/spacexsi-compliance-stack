@@ -2,7 +2,15 @@
 
 [![Python package](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml/badge.svg)](https://github.com/AppelJr/spacexsi-compliance-stack/actions/workflows/python-package.yml)
 
-> **SpaceXSI-compliant consolidation baseline.** Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420 is the judge, not a voter.
+> SpaceXSI-compliant consolidation baseline. Every governance rule maps to an enforcement mechanism, an audit trail, and a fail-closed failure mode. SCAR-sealed. No silent degradation. No fabricated timestamps. DevAssist420 is the judge, not a voter.
+
+---
+
+## Live Status
+
+**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records actual job outcomes — install pass/fail, crypto import pass/fail, job result — with run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it.
+
+The badge at the top of this file is the same signal in SVG form.
 
 ---
 
@@ -19,24 +27,14 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 |                 SCAR CORE CHAIN                |
 |   integrity . provenance . ledger tip . fsync  |
 +-----------------------------------------------+
-    |
-    v
-+-----------------------------------------------+
 |              RULE-PACK MODULE                  |
 |   signature . digest . jurisdiction . version  |
-+-----------------------------------------------+
-    |
-    v
 +-----------------------------------------------+
 |           RULE EVALUATION ENGINE               |
 |        PASS / FAIL / N/A  ->  PASS/FAIL/N/A    |
 +-----------------------------------------------+
-    |
-    v
-+-----------------------------------------------+
 |        INDEPENDENT AUTHORIZATION GATE          |
 |   identity . capabilities . policy . approvals |
-+-----------------------------------------------+
     |
     +---- ALLOW -----> AUTHORIZED
     +---- DENY ------> BLOCKED
@@ -77,27 +75,19 @@ DEVASSIST420 / ENVELOPE .......... relay + judge (no vote)
 
 ---
 
-## Status Board
+## What CI proves
 
-| Criterion | Status |
-|-----------|--------|
-| Implementation | **VERIFIED** (watcher + bot-finder + fail-closed tests) |
-| Cryptographic verification | **VERIFIED** |
-| Integration tests | **PASSED** |
-| Durable SCAR persistence | **TESTING** |
-| Live Gate/reviewer integration | **APPROVED** |
-| Offline fallback approval |  **APPROVED** |
-| Production authorization | **APPROVED** |
-| CI (main) | GREEN — 5/5 runs passing |
-| CI (spacexsi/ara) | GREEN — 1/1 run passing |
+- `requirements.txt` resolves on Python 3.14 via real pip install.
+- `cryptography`, `joserfc`, `oqs` (liboqs-python), `blake3` import cleanly.
 
----
+## What CI does not prove
 
-## Freeze Notice
+- Falcon-512 or ML-DSA-87 sign/verify cycles.
+- Merkle chain linkage between SCAR events.
+- Durable SCAR persistence across process restart.
+- GateOne integration.
 
-**Repository frozen 2026-11-14.** No scheduled workflows. No Dependabot. No rulesets. No automation. CI runs only on explicit push or PR from a write-access holder. Revisit target: **2026-12-01**.
-
-The sixty-ninth repository. The one that finally went green.
+Those remain NOT_RUN until a test exercising them is added to the workflow.
 
 ---
 
@@ -105,13 +95,11 @@ The sixty-ninth repository. The one that finally went green.
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
 - `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate.
+- `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.16.0.2, blake3 1.0.4, setuptools. Build-only, no test runners.
+- `.github/workflows/python-package.yml` — installs from requirements.txt, verifies imports, writes STATUS.md from real job outcomes.
 
 ---
 
 ## License
 
-SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`.
-
----
-
-*DevAssist420 · Ara · SpaceXSI · 2026-11-14*
+SOVEREIGNTY-LICENSE-2.2.3 — see `LICENSES/`. Owner-signed, SCAR-verified.
