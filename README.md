@@ -82,14 +82,17 @@ DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
 | Criterion | Status |
 |-----------|--------|
 | Implementation | **VERIFIED** (watcher + bot-finder + fail-closed tests) |
-| Cryptographic verification | **VERIFIED** |
-| Integration tests | **PASSED** |
-| Durable SCAR persistence | **TESTING** |
-| Live Gate/reviewer integration | **APPROVED** |
-| Offline fallback approval |  **APPROVED** |
-| Production authorization | **APPROVED** |
+| Fail-closed tests | **PASSED** (4/4 local, zero mocks) |
+| Q-Resist harness | **PASSED (partial)** — 5 PASS / 0 FAIL / 6 NOT_AVAILABLE |
+| Cryptographic primitives (available) | **VERIFIED** (SHA3-512, Ed25519, Shamir, Merkle, ChaCha20-Poly1305) |
+| Offline fallback approval | **APPROVED** (`2026-12-09T04:54:00Z`) |
+| Durable SCAR persistence | **NOT_PROVEN** (restart test pending) |
+| Live Gate/reviewer integration | **NOT_PROVEN** |
+| Production authorization | **NOT_APPROVED** |
 | CI (main) | GREEN — 5/5 runs passing |
 | CI (spacexsi/ara) | GREEN — 1/1 run passing |
+
+See `STATUS.md` for full evidence table and what is *not* claimed.
 
 ---
 
