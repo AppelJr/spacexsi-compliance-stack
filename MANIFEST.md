@@ -27,7 +27,7 @@ Silent degradation is not a bug. It is a liability event.
 |------|-----------|------------|------------|-------------|
 | Fail-closed SCAR recording | AI Model Watcher (`_record`) | Blocks routing on `False` | `MODEL_SELECTED` / `MODEL_SELECTION_BLOCKED` | Return `None`, no route |
 | No fabricated timestamps | Offline Fallback Policy | `approved_at_utc` must be RFC 3339; `None` = DENY | Fallback activation row | DENY |
-| DevAssist is judge, not voter | Heavy Judge Gate | Relay-only; no ballot | Judge relay rows | N/A — structural |
+| DevAssist420 is judge, not voter | Heavy Judge Gate | Relay-only; no ballot | Judge relay rows | N/A — structural |
 | Jurisdiction packs required | Rule-Pack Loader | Missing pack = no compliance | Pack load/fail rows | Fail-closed |
 | Durable persistence | DurableSCARLedger | fsync + flock + symlink rejection | Append rows | Refuse advance |
 | Rule eval ≠ authorization | Authorization Gate | Independent identity + capability + policy check | Allow/Deny/RequireConfirmation rows | Block |
