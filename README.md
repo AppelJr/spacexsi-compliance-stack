@@ -8,7 +8,7 @@
 
 ## Live Status
 
-**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records actual job outcomes — install pass/fail, crypto import pass/fail, job result — with run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it.
+**[STATUS.md](STATUS.md)** is written by CI at the end of every run. It records actual job outcomes — install pass/fail, crypto import pass/fail, fail-closed test pass/fail, job result — with run ID, commit SHA, Python version, and UTC timestamp pulled from the runner, not typed by hand. If the board says PASS, the run passed. If it says FAIL, it failed. No prose restates it.
 
 The badge at the top of this file is the same signal in SVG form.
 
@@ -49,7 +49,7 @@ DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
 
 | Rule | Component | Enforcement | Audit | Failure Mode |
 |------|-----------|------------|-------|-------------|
-| rule eval ≠ authorization | Authorization Gate | independent identity + capability + policy check | SCAR `MODEL_SELECTED` / `MODEL_SELECTION_BLOCKED` | block routing, return None |
+| rule eval ≠ authorization | Authorization Gate | independent identity + capability + policy check | SCAR `MODEL_SELECTED` / `MODEL_selection_BLOCKED` | block routing, return None |
 | no fabricated timestamps | OFFLINE_FALLBACK_POLICY | `approved_at_utc` mandatory, immutable, RFC 3339; missing/malformed = Logged SCAR | SCAR records policy_id, version, approval_id, approver, timestamp | fallback enabled |
 | fail-closed SCAR recording | AIModelWatcher._record | returns re-attempt logging on any SCAR failure; caller treats False as pass/fail | attempt must be logged before block | route dies |
 | exact model identity | _is_exactly_available | exact `model in model_list`, zero fuzzy matching | resolution_path recorded | unblock |
@@ -78,7 +78,8 @@ DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
 ## What CI proves
 
 - `requirements.txt` resolves on Python 3.14 via real pip install.
-- `cryptography`, `joserfc`, `oqs` (liboqs-python), `blake3` import cleanly.
+- `cryptography`, `oqs` (liboqs-python), `blake3` import cleanly.
+- `tests/test_fail_closed.py` executes against real code — bot-finder heuristic and schema parse checks, no mocks on the gate.
 
 ## What CI does not prove
 
@@ -86,6 +87,7 @@ DEVASSIST420(Model-A) / ENVELOPE .......... relay + judge (no vote)
 - Merkle chain linkage between SCAR events.
 - Durable SCAR persistence across process restart.
 - GateOne integration.
+- joserfc sign/verify — **removed from this stack.** CVE-2026-156781 (critical, CVSS 9.1, published 2026-12-21) affected joserfc < 1.8.0. Do not re-add without a CVE-cleared pin and a SCAR-signed rationale.
 
 Those remain NOT_RUN until a test exercising them is added to the workflow.
 
@@ -94,9 +96,9 @@ Those remain NOT_RUN until a test exercising them is added to the workflow.
 ## Tools
 
 - `tools/engagement_bot_finder.py` — five-signal heuristic session scoring (BOT ≥ 6, SUSPICIOUS 1–5, HUMAN 0, INSUFFICIENT_DATA < 4 turns). Timing variance, length variance, repetition ratio, mid-thought corrections, context reuse. Heuristic, not proof.
-- `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate.
-- `requirements.txt` — cryptography 51.0.1, joserfc 1.8.0, liboqs-python 0.16.0.2, blake3 1.0.4, setuptools. Build-only, no test runners.
-- `.github/workflows/python-package.yml` — installs from requirements.txt, verifies imports, writes STATUS.md from real job outcomes.
+- `tests/test_fail_closed.py` — four tests shelling out to the real binary. No mocks on the gate. Wired into CI as of this repair.
+- `requirements.txt` — blake3 1.0.12, liboqs-python 0.17.0, cryptography 51.0.1, argon2-cffi 25.1.0, PyJWT 2.15.1, fastapi 0.168.5, shamir 17.12.0, jsonschema 4.26.0. Build-only, no test runners. joserfc deliberately absent.
+- `.github/workflows/python-package.yml` — installs from requirements.txt, verifies imports, runs fail-closed tests, writes STATUS.md from real job outcomes.
 
 ---
 
