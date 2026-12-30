@@ -42,43 +42,41 @@ jobs:
       - name: Write live status board
         if: always()
         run: |
-          INSTALL_RC=${{ steps.install.outcome == 'success' && 'PASS' || 'FAIL' }
-          CRYPTO_RC=${{ steps.crypto_imports.outcome == 'success' && 'PASS' || 'FAIL' }
-          JOB_RC=${{ job.status == 'success' && 'PASS' || 'FAIL' }
+          INSTALL_RC=${{ steps.install.outcome == 'success' && 'PASS' || 'FAIL' }}
+          CRYPTO_RC=${{ steps.crypto_imports.outcome == 'success' && 'PASS' || 'FAIL' }}
+          JOB_RC=${{ job.status == 'success' && 'PASS' || 'FAIL' }}
           TS=$(date -u +%Y-%m-%dT%H:%M:%SZ)
           RUN_URL="https://github.com/${{ github.repository }}/actions/runs/${{ github.run_id }}"
           cat > STATUS.md <<EOF
 # Live Status Board
+## Auto-written by CI. Every field below comes from the actual job outcome of this run. No hand-typed claims.
 
-Auto-written by CI. Every field below comes from the actual job outcome of this run. No hand-typed claims.
+    #| Field | Value |
+    #|-------|-------|
+    #| Run | ${{ github.run_id }} |
+    #| Trigger | ${{ github.event_name }} | 
+    #| Ref | ${{ github.ref_name }} |
+    #| Commit | ${{ github.sha }} |
+    #| Python | ${{ matrix.python-version}} |
+    #| Timestamp (UTC) | $TS |
+    #| Install dependencies | $INSTALL_RC |
+    #| Crypto imports (cryptography, joserfc, oqs, blake3) | $CRYPTO_RC |
+    #| Job result | $JOB_RC |
+    #| Run URL | $RUN_URL |
 
-| Field | Value |
-|-------|-------|
-| Run | ${{ github.run_id }} |
-| Trigger | ${{ github.event_name }} |
-| Ref | ${{ github.ref_name }} |
-| Commit | ${{ github.sha }} |
-| Python | ${{ matrix.python-version}} |
-| Timestamp (UTC) | $TS |
-| Install dependencies | $INSTALL_RC |
-| Crypto imports (cryptography, joserfc, oqs, blake3) | $CRYPTO_RC |
-| Job result | $JOB_RC |
-| Run URL | $RUN_URL |
 
 ## What this proves
-
-- requirements.txt resolves on Python ${{ matrix.python-version}} — real pip install, no mocks.
-- cryptography, joserfc, oqs (liboqs-python), blake3 import cleanly.
+# - requirements.txt resolves on Python ${{ matrix.python-version}} — real pip install, no mocks.
+# - cryptography, joserfc, oqs (liboqs-python), blake3 import cleanly.
 
 ## What this does not prove
+ 
+  # - Falcon-512 or ML-DSA-87 sign/verify cycles.
+  # - Merkle chain linkage between SCAR events.
+  # - Durable SCAR persistence across process restart.
+  # - GateOne integration.
 
-- Falcon-512 or ML-DSA-87 sign/verify cycles.
-- Merkle chain linkage between SCAR events.
-- Durable SCAR persistence across process restart.
-- GateOne integration.
-
-Those remain NOT_RUN until a test that exercises them lands in this workflow.
-EOF
+## Those remain NOT_RUN until a test that exercises them lands in this workflow. EOF
 
       - name: Commit status board
         if: always() && github.event_name != 'pull_request'
