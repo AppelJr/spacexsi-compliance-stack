@@ -1,5 +1,6 @@
 cryptography==51.0.1
 joserfc==1.8.0
-liboqs-python==0.16.0.2
-blake3==1.0.4
+liboqs-python==0.17.0
+blake3==1.0.12
 setuptools==75.8.0
+jsonschema==4.26.0
